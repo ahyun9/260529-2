@@ -23,9 +23,8 @@ jobs:
 
     - name: Install dependencies
       run: |
-        python -msip install --upgrade pip
+        python -m pip install --upgrade pip
         pip install -r requirements.txt
-      # 윈도우 환경과의 호환성을 고려하되, 기본 pip install -r requirements.txt를 사용합니다.
 
     - name: Run news collector
       env:
