@@ -1,0 +1,34 @@
+name: Daily Gaming News
+
+on:
+  schedule:
+    # 매일 UTC 23:30 (한국 시간 오전 8:30)에 실행
+    # GitHub Actions의 스케줄 실행은 최대 30분 내외로 지연될 수 있습니다.
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+    # GitHub 웹 UI에서 수동으로 워크플로우를 실행할 수 있도록 활성화합니다.
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -msip install --upgrade pip
+        pip install -r requirements.txt
+      # 윈도우 환경과의 호환성을 고려하되, 기본 pip install -r requirements.txt를 사용합니다.
+
+    - name: Run news collector
+      env:
+        DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      run: python gaming_news_bot.py
